@@ -1,6 +1,6 @@
 package com.sensor.datastore.controller;
 
-import com.sensor.datastore.entity.SensorData;
+import com.sensor.datastore.entity.SensorDataZTB;
 import com.sensor.datastore.service.SensorDataService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -28,11 +28,11 @@ public class SensorDataController {
      * 批量插入传感器数据（自定义批量插入）
      */
     @PostMapping("/batch-insert")
-    public ResponseEntity<String> batchInsert(@RequestBody List<SensorData> sensorDataList) {
+    public ResponseEntity<String> batchInsert(@RequestBody List<SensorDataZTB> sensorDataZTBList) {
         try {
-            boolean success = sensorDataService.batchInsertData(sensorDataList);
+            boolean success = sensorDataService.batchInsertData(sensorDataZTBList);
             if (success) {
-                return ResponseEntity.ok("批量插入成功，共插入 " + sensorDataList.size() + " 条数据");
+                return ResponseEntity.ok("批量插入成功，共插入 " + sensorDataZTBList.size() + " 条数据");
             } else {
                 return ResponseEntity.badRequest().body("批量插入失败");
             }
@@ -45,11 +45,11 @@ public class SensorDataController {
      * 批量插入传感器数据（使用MyBatis-Plus自带方法）
      */
     @PostMapping("/save-batch")
-    public ResponseEntity<String> saveBatch(@RequestBody List<SensorData> sensorDataList) {
+    public ResponseEntity<String> saveBatch(@RequestBody List<SensorDataZTB> sensorDataZTBList) {
         try {
-            boolean success = sensorDataService.saveBatchData(sensorDataList);
+            boolean success = sensorDataService.saveBatchData(sensorDataZTBList);
             if (success) {
-                return ResponseEntity.ok("批量插入成功，共插入 " + sensorDataList.size() + " 条数据");
+                return ResponseEntity.ok("批量插入成功，共插入 " + sensorDataZTBList.size() + " 条数据");
             } else {
                 return ResponseEntity.badRequest().body("批量插入失败");
             }

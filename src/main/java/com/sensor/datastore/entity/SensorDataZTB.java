@@ -4,15 +4,14 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
-import java.math.BigDecimal;
 import lombok.Data;
 
 /**
  * 传感器数据实体类
  */
 @Data
-@TableName("sensor_data") // 对应数据库表名
-public class SensorData {
+@TableName("sensor_data_ztb") // 对应数据库表名
+public class SensorDataZTB {
     
     @TableId(type = IdType.AUTO)  // 主键自增
     private Long id;

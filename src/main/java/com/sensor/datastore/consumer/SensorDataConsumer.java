@@ -1,6 +1,6 @@
 package com.sensor.datastore.consumer;
 
-import com.sensor.datastore.entity.SensorData;
+import com.sensor.datastore.entity.SensorDataZTB;
 import com.sensor.datastore.service.SensorDataService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.extern.slf4j.Slf4j;
@@ -21,7 +21,7 @@ import java.util.concurrent.locks.ReentrantLock;
 public class SensorDataConsumer {
 
     // 消息缓存队列
-    private final LinkedBlockingQueue<SensorData> dataQueue = new LinkedBlockingQueue<>();
+    private final LinkedBlockingQueue<SensorDataZTB> dataQueue = new LinkedBlockingQueue<>();
 
     // 线程锁，保证批量插入线程安全
     private final ReentrantLock lock = new ReentrantLock();
@@ -48,8 +48,8 @@ public class SensorDataConsumer {
         log.info("接收: {}", message);
         try {
             // 解析JSON消息为SensorData对象
-            SensorData sensorData = objectMapper.readValue(message, SensorData.class);
-            log.debug("接收到传感器数据: {}", sensorData);
+            SensorDataZTB sensorDataZTB = objectMapper.readValue(message, SensorDataZTB.class);
+            log.debug("接收到传感器数据: {}", sensorDataZTB);
 
             // 控制队列大小，防止内存溢出
             if (dataQueue.size() >= maxCacheSize) {
@@ -59,7 +59,7 @@ public class SensorDataConsumer {
             }
 
             // 将数据加入缓存队列
-            dataQueue.offer(sensorData);
+            dataQueue.offer(sensorDataZTB);
 
             // 达到批量阈值时触发插入
             if (dataQueue.size() >= batchSize) {
@@ -94,7 +94,7 @@ public class SensorDataConsumer {
      */
     public void batchInsert() {
         lock.lock();
-        List<SensorData> dataList = new ArrayList<>();
+        List<SensorDataZTB> dataList = new ArrayList<>();
         // 从队列中取出所有数据
         dataQueue.drainTo(dataList);
         try {
