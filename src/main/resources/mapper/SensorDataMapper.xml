@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sensor.datastore.mapper.SensorDataMapper">
+
+    <!-- 批量插入传感器数据 -->
+    <insert id="batchInsert">
+        INSERT INTO sensor_data (device_id, device_type, value, timestamp, create_time)
+        VALUES
+        <foreach collection="list" item="item" separator=",">
+            (#{item.deviceId}, #{item.deviceType}, #{item.value}, #{item.timestamp}, #{item.createTime})
+        </foreach>
+    </insert>
+
+</mapper>

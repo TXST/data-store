@@ -1,0 +1,59 @@
+# 服务器配置
+server:
+  port: 8083
+
+# 应用配置
+spring:
+  # 数据库配置
+  datasource:
+#    driver-class-name: com.mysql.cj.jdbc.Driver
+#    url: jdbc:mysql://localhost:3306/sensor_db?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+#    username: root
+#    password: 123456  # 请替换为你的数据库密码
+    # 金仓数据库驱动类
+    driver-class-name: com.kingbase8.Driver
+    # 金仓连接URL格式：jdbc:kingbase8://ip:端口/数据库名
+    url: jdbc:kingbase8://localhost:54321/sensor_db?characterEncoding=utf8&useUnicode=true&serverTimezone=Asia/Shanghai
+    # 金仓数据库用户名（默认系统管理员为system）
+    username: system
+    # 数据库密码
+    password: 123456  # 替换为你的金仓数据库密码
+  # Kafka配置
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: sensor-data-group11
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+#      properties:
+#        spring:
+#          json:
+#            trusted-packages: com.sensor.datastore.entity # com.example.sensordata.entity
+    listener:
+      ack-mode: MANUAL_IMMEDIATE  # 手动确认消息消费
+
+# MyBatis-Plus配置
+mybatis-plus:
+  # Mapper.xml文件位置
+  mapper-locations: classpath:mapper/*.xml
+  # 实体类包路径
+  type-aliases-package: com.sensor.datastore.entity
+  configuration:
+    # 日志配置，开发环境可以开启，方便调试
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    # 驼峰命名转换
+    map-underscore-to-camel-case: true
+
+  global-config:
+    db-config:
+      # 指定数据库类型为金仓
+      db-type: KINGBASE
+
+
+# 批量处理配置参数
+batch:
+  insert:
+    size: 100  # 批量插入阈值，达到该数量则执行插入
+    interval: 5000  # 批量插入时间间隔(毫秒)，达到该时间则执行插入
+    max-cache-size: 1000  # 最大缓存数量，防止内存溢出
