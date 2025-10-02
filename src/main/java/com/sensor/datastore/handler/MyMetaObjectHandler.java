@@ -23,7 +23,7 @@ public class MyMetaObjectHandler implements MetaObjectHandler {
     }
 
     /**
-     * 更新时的填充策略（这里不需要）
+     * 更新时的填充策略
      */
     @Override
     public void updateFill(MetaObject metaObject) {

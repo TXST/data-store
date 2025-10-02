@@ -4,12 +4,11 @@ server:
 
 # 应用配置
 spring:
+
+  application:
+    name: data-store
   # 数据库配置
   datasource:
-#    driver-class-name: com.mysql.cj.jdbc.Driver
-#    url: jdbc:mysql://localhost:3306/sensor_db?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
-#    username: root
-#    password: 123456  # 请替换为你的数据库密码
     # 金仓数据库驱动类
     driver-class-name: com.kingbase8.Driver
     # 金仓连接URL格式：jdbc:kingbase8://ip:端口/数据库名
@@ -54,6 +53,10 @@ mybatis-plus:
 # 批量处理配置参数
 batch:
   insert:
-    size: 100  # 批量插入阈值，达到该数量则执行插入
-    interval: 5000  # 批量插入时间间隔(毫秒)，达到该时间则执行插入
+    size: 500  # 批量插入阈值，达到该数量则执行插入
+    interval: 3000  # 批量插入时间间隔(毫秒)，达到该时间则执行插入
     max-cache-size: 1000  # 最大缓存数量，防止内存溢出
+
+#logging:
+#  level:
+#    com.zaxxer.hikari: INFO

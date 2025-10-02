@@ -43,7 +43,7 @@ public class SensorDataConsumer {
     /**
      * 监听Kafka主题，接收单条消息
      */
-    @KafkaListener(topics = "sensor-data-ztb")
+    @KafkaListener(topics = "sensor-data-ztb",concurrency = "8")
     public void consume(String message, Acknowledgment acknowledgment) {
         log.info("接收: {}", message);
         try {

@@ -25,7 +25,7 @@ public class SensorDataController {
     }
 
     /**
-     * 批量插入传感器数据（自定义批量插入）
+     * 批量插入传感器数据（自定义）
      */
     @PostMapping("/batch-insert")
     public ResponseEntity<String> batchInsert(@RequestBody List<SensorDataZTB> sensorDataZTBList) {

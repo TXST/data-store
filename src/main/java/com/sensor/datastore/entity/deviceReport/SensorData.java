@@ -10,7 +10,7 @@ import lombok.Data;
  * 传感器数据表实体类
  */
 @Data
-@TableName("sensor_dataz")
+@TableName("sensor_data")
 public class SensorData {
     /**
      * 主键

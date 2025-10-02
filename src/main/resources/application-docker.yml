@@ -1,0 +1,16 @@
+
+server:
+  port: 8083  # 与原配置一致，若需修改可在此覆盖
+
+spring:
+  # 数据库配置：Docker中连接宿主机/数据库容器，避免硬编码localhost
+  datasource:
+    url: jdbc:kingbase8://${DB_HOST:kingbase}:${DB_PORT:54321}/${DB_NAME:sensor_db}?characterEncoding=utf8&useUnicode=true&serverTimezone=Asia/Shanghai
+    username: ${DB_USERNAME:system}
+    password: ${DB_PASSWORD:123456}
+
+  # Kafka配置：适配Docker网络，用环境变量占位符
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:kafka:29092}  # Docker内默认用Kafka容器名+29092
+
+
