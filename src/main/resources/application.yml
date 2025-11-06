@@ -19,12 +19,30 @@ spring:
     password: 123456  # 替换为你的金仓数据库密码
   # Kafka配置
   kafka:
-    bootstrap-servers: localhost:9092
+    bootstrap-servers: localhost:9092  # Kafka地址（本地测试）
+#    bootstrap-servers: 172.18.148.207:9092  # wsl
+    topics:
+      sensor-data: "sensor-data-ztb"
     consumer:
       group-id: sensor-data-group11
       auto-offset-reset: earliest
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      # 3. 安全协议（强制与外部监听器一致：SASL_PLAINTEXT）
+#      security:
+#        protocol: SASL_PLAINTEXT
+#      # 4. SASL认证配置（关键修正：单行写法+无换行，避免YAML解析错误）
+#      sasl:
+#        mechanism: PLAIN
+#        jaas:
+#          # 单行写法：用单引号包裹完整配置，无换行/缩进，结尾分号必加
+#          config: 'org.apache.kafka.common.security.plain.PlainLoginModule required username="client_user" password="client-secret";'
+#      # 5. 额外兼容配置（解决Spring Kafka与Kafka客户端版本兼容问题）
+#      properties:
+#        sasl:
+#          mechanism: PLAIN  # 重复声明机制，避免版本解析差异
+#        client:
+#          id: KafkaClient  # 显式指定客户端ID，兼容高版本kafka-clients
 #      properties:
 #        spring:
 #          json:
@@ -36,6 +54,7 @@ spring:
 mybatis-plus:
   # Mapper.xml文件位置
   mapper-locations: classpath:mapper/*.xml
+  type-handlers-package: com.sensor.datastore.handler
   # 实体类包路径
   type-aliases-package: com.sensor.datastore.entity
   configuration:

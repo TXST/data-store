@@ -4,10 +4,10 @@
 
     <!-- 批量插入传感器数据 -->
     <insert id="batchInsert">
-        INSERT INTO sensor_data_ztb (device_id, device_type, value, timestamp, create_time)
+        INSERT INTO sensor_data_ztb (device_id, data_json,  timestamp, create_time)
         VALUES
         <foreach collection="list" item="item" separator=",">
-            (#{item.deviceId}, #{item.deviceType}, #{item.value}, #{item.timestamp}, #{item.createTime})
+            (#{item.deviceId}, #{item.dataJson}, #{item.timestamp}, #{item.createTime})
         </foreach>
     </insert>
 
